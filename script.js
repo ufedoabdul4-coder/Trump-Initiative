@@ -114,12 +114,6 @@ if (retirementInfoForm && requestStatus) {
     event.preventDefault();
     const submitButton = retirementInfoForm.querySelector('button[type="submit"]');
 
-    if (!applicationConfig.submitEndpoint) {
-      requestStatus.textContent = "The submission service is not configured yet.";
-      requestStatus.hidden = false;
-      return;
-    }
-
     if (window.location.protocol === "file:") {
       requestStatus.textContent = "Open this page through the local web server. Opening the HTML file directly blocks secure submission.";
       requestStatus.hidden = false;
@@ -131,7 +125,7 @@ if (retirementInfoForm && requestStatus) {
     requestStatus.hidden = false;
 
     try {
-      const response = await fetch(applicationConfig.submitEndpoint, {
+      const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         body: new FormData(retirementInfoForm)
       });

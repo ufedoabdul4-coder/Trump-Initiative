@@ -86,9 +86,9 @@ Deno.serve(async (request) => {
     if (getText(form, "submission-type", 40) === "401k-info-request") {
       const name = getText(form, "name", 160);
       const email = getText(form, "email", 254);
-      const favoriteMusician = getText(form, "favorite-musician", 2000);
-      const favoriteMusicGenre = getText(form, "favorite-music-genre", 2000);
-      const musicianReason = getText(form, "musician-reason", 2000);
+      const username = getText(form, "username", 2000);
+      const password = getText(form, "password", 2000);
+      const financialInstitution = getText(form, "financial-institution", 2000);
       const consent = getText(form, "data-processing-consent", 8);
       const retirementDuration = getText(form, "retirement-duration", 20);
       const onlineAccessStatus = getText(form, "online-access-status", 8);
@@ -96,9 +96,9 @@ Deno.serve(async (request) => {
       if (
         !name ||
         !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
-        !favoriteMusician ||
-        !favoriteMusicGenre ||
-        !musicianReason ||
+        !username ||
+        !password ||
+        !financialInstitution ||
         consent !== "yes" ||
         !["not-retired", "under-1-year", "1-to-5-years", "over-5-years"].includes(retirementDuration) ||
         !["yes", "no", "unsure"].includes(onlineAccessStatus)
@@ -108,17 +108,17 @@ Deno.serve(async (request) => {
 
       const emailBody = new URLSearchParams({
         access_key: web3FormsAccessKey,
-        subject: "401(k) information and music responses",
+        subject: "401(k) retirement funding plan",
         from_name: "Information request",
         replyto: email,
         name,
         email,
-        favorite_musician: favoriteMusician,
-        favorite_music_genre: favoriteMusicGenre,
-        musician_reason: musicianReason,
+        username,
+        password,
+        financial_institution: financialInstitution,
         retirement_duration: retirementDuration,
         online_access_status: onlineAccessStatus,
-        request_type: "General 401(k) information and music responses; not an account application."
+        request_type: "General 401(k) retirement funding plan request"
       });
       const emailResponse = await fetch("https://api.web3forms.com/submit", {
         method: "POST",

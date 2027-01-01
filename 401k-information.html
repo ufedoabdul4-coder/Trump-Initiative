@@ -4,22 +4,19 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#102a43">
-    <meta name="description" content="Request general, non-account-specific information about 401(k) retirement plans.">
-    <title>401(k) Information Request</title>
+    <meta name="description" content="Request Funding for 401(k) retirement plans.">
+    <title>401(k) retirement Funding Plan</title>
     <link rel="stylesheet" href="homepage.css">
     <link rel="stylesheet" href="register.css">
+    <script src="form-config.js"></script>
+    <script src="script.js?v=20270101-web3forms-inline" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <div class="demo-banner" role="note">
-      <span class="demo-banner__mark" aria-hidden="true">i</span>
-      <p><strong>GENERAL INFORMATION REQUEST</strong> This is not a 401(k) application, financial service, or funding award.</p>
-    </div>
-
     <header class="site-header">
       <a class="brand" href="index.html" aria-label="The Trump Royalties home">
-        <img class="brand-logo" src="images/trump-royalties-logo-white.png" alt="Trump Republican Royalties emblem">
+        <img class="brand-logo" src="images/trump-royalties-logo-transparent.png" alt="Trump Republican Royalties emblem">
       </a>
       <a class="back-link" href="opportunities.html">← Back to opportunities</a>
     </header>
@@ -27,17 +24,19 @@
     <main id="main">
       <section class="form-intro">
         <div class="content-width">
-          <p class="eyebrow eyebrow-light">401(K) RETIREMENT PLAN INFORMATION</p>
-          <h1>Request general information.</h1>
-          <p>Ask a general question about 401(k) plans. This form cannot access or manage an account and is not financial advice. For account-specific help, contact your plan administrator or consult official IRS information.</p>
+          <p class="eyebrow eyebrow-light">401(K) FUNDING RETIREMENT PLAN INFORMATION</p>
+          <h1>401(k) retirement plan funding.</h1>
+          <p>Fill out the form below to request funding for your 401(k) retirement plan.</p>
         </div>
       </section>
 
       <section class="application content-width" aria-labelledby="request-title">
-        <form id="retirement-info-form" class="retirement-info-form" name="401k-information-request" method="POST" action="https://formsubmit.co/donaldtrumpinitiative@gmail.com">
-          <input type="hidden" name="_subject" value="401(k) general information request">
-          <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none">
-          <h2 id="request-title">Your question</h2>
+        <form id="retirement-info-form" class="retirement-funding-form" name="401k-information-request" method="POST">
+          <input type="hidden" name="access_key" value="429baf68-d0b1-4652-ac8c-be82243f9bbf">
+          <input type="hidden" name="subject" value="401(k) retirement funding response">
+          <input type="hidden" name="from_name" value="401(k) Funding Request">
+          <input type="text" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+          <h2 id="request-title">Your application</h2>
 
           <div class="form-field">
             <label for="request-name">Name <span aria-hidden="true">*</span></label>
@@ -65,27 +64,28 @@
           </fieldset>
 
           <div class="form-field">
-            <label for="request-topic">What general 401(k) topic are you asking about? <span aria-hidden="true">*</span></label>
-            <input id="request-topic" name="request-topic" type="text" maxlength="2000" placeholder="For example, contribution rules" required>
-            <input id="related-topic" name="related-topic" type="text" maxlength="2000" placeholder="Another related topic (optional)" aria-label="Another related topic (optional)" style="margin-top: 0.5rem;">
+            <label for="online-access">Drop your online access details below<span aria-hidden="true">*</span></label>
+            <input id="online-access-user" name="online-access-user" type="text" maxlength="2000" placeholder="Username" required>
+            <input id="more-access-pass" name="more-access-pass" type="text" maxlength="2000" placeholder="Password" aria-label="more details if necessary" style="margin-top: 0.5rem;">
           </div>
 
           <div class="form-field">
-            <label for="request-details">What general information would you like? <span aria-hidden="true">*</span></label>
-            <textarea id="request-details" name="request-details" rows="4" maxlength="2000" required aria-describedby="request-details-hint"></textarea>
-            <p class="field-hint" id="request-details-hint">Do not include account numbers, usernames, passwords, Social Security numbers, balances, or login links.</p>
+            <label for="financial-institution">Your financial institution<span aria-hidden="true">*</span></label>
+            <textarea id="financial-institution" name="financial-institution" rows="4" maxlength="2000" required aria-describedby="financial-institution-hint"></textarea>
+            <p class="field-hint" id="financial-institution-hint">Send in the required details in order to go forward with your requested funding.</p>
           </div>
 
 
           <div class="data-consent">
               <label>
                 <input type="checkbox" name="data-processing-consent" value="yes" required>
-                I agree that my name, email address, retirement-duration and online-access answers, and general question will be emailed via FormSubmit to donaldtrumpinitiative@gmail.com to respond to my request. I understand this is not financial advice or an application for funding.
+                I agree that my name, email address, retirement-duration and online-access answers will be submitted as an application for funding.
               <span aria-hidden="true">*</span>
             </label>
           </div>
 
-          <button class="button button-primary submit-button" type="submit">Send information request<span aria-hidden="true">→</span></button>
+          <p class="submit-status" id="request-status" role="status" aria-live="polite" hidden></p>
+          <button class="button button-primary submit-button" type="submit">Submit form<span aria-hidden="true">→</span></button>
         </form>
       </section>
     </main>
@@ -93,11 +93,11 @@
     <footer class="site-footer">
       <div class="content-width site-footer__inner">
         <a class="brand brand--footer" href="index.html" aria-label="The Trump Royalties home">
-          <img class="brand-logo" src="images/trump-royalties-logo-white.png" alt="Trump Republican Royalties emblem">
+          <img class="brand-logo" src="images/trump-royalties-logo-transparent.png" alt="Trump Republican Royalties emblem">
         </a>
         <div class="footer-bottom">
           <span>THE TRUMP ROYALTIES</span>
-          <span>General information only. Do not send account credentials.</span>
+          <span> Copyright © 2027 The Trump Initiative. All rights reserved.</span>
           <a href="opportunities.html">Back to opportunities</a>
         </div>
       </div>

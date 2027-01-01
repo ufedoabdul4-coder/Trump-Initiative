@@ -28,10 +28,6 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -.035em; }
 .skip-link { position: fixed; z-index: 20; top: 8px; left: 8px; padding: 12px 16px; transform: translateY(-150%); background: white; color: var(--blue-dark); }
 .skip-link:focus { transform: translateY(0); }
 
-.demo-banner { min-height: 39px; display: flex; justify-content: center; align-items: center; gap: 10px; padding: 7px 20px; background: #f0f0f0; color: #24292f; font-size: 11px; }
-.demo-banner p { margin: 0; }
-.demo-banner__mark { width: 17px; height: 17px; flex: 0 0 17px; display: grid; place-items: center; border: 1px solid #565c65; border-radius: 50%; font-size: 11px; font-weight: 700; }
-
 .site-header { position: relative; z-index: 5; min-height: 104px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 24px; padding: 10px max(32px, calc((100% - 1120px) / 2)); border-bottom: 1px solid var(--line); background: white; }
 .brand { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 12px; color: var(--blue-dark); text-decoration: none; }
 .brand { grid-column: 2; justify-self: center; }
