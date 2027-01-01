@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102a43">
+    <meta name="description" content="Business idea application form with private image uploads.">
+    <title>Register — Application | The Trump Royalties</title>
+    <link rel="stylesheet" href="homepage.css">
+    <link rel="stylesheet" href="register.css">
+    <script src="form-config.js"></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="The Trump Royalties home">
+        <img class="brand-logo" src="images/trump-royalties-logo-white.png" alt="Trump Republican Royalties emblem">
+      </a>
+      <a class="back-link" href="index.html">← Back to overview</a>
+    </header>
+
+    <main id="main">
+      <section class="form-intro">
+        <div class="content-width">
+          <p class="eyebrow eyebrow-light">BUSINESS IDEA APPLICATION</p>
+          <h1>Tell us about your idea.</h1>
+          <p>Share the basics, the support you are requesting, and why you believe your idea is worth investing in.</p>
+        </div>
+      </section>
+
+      <section class="application content-width" aria-labelledby="application-title">
+        <form id="application-form" name="idea-application" method="POST" enctype="multipart/form-data">
+          <label class="honeypot" aria-hidden="true">Leave this field empty <input name="botcheck" tabindex="-1" autocomplete="off"></label>
+          <h2 id="application-title">Your details</h2>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="full-name">Full name <span aria-hidden="true">*</span></label>
+              <input id="full-name" name="full-name" type="text" autocomplete="name" required>
+            </div>
+            <div class="form-field">
+              <label for="phone">Phone number <span aria-hidden="true">*</span></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+            </div>
+            <div class="form-field form-field--wide">
+              <label for="email">Email address <span aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" required>
+            </div>
+          </div>
+
+          <fieldset class="form-section">
+            <legend>Your idea</legend>
+            <div class="form-field">
+              <label for="idea">Describe your proposed idea <span aria-hidden="true">*</span></label>
+              <textarea id="idea" name="idea" rows="6" required aria-describedby="idea-hint"></textarea>
+              <p class="field-hint" id="idea-hint">Explain what you want to do, who it will help, and what problem it addresses.</p>
+            </div>
+
+            <fieldset class="choice-fieldset">
+              <legend>Is the idea already being developed?</legend>
+              <label class="choice-option"><input type="radio" name="development-status" value="yes" required> Yes</label>
+              <label class="choice-option"><input type="radio" name="development-status" value="no"> No</label>
+            </fieldset>
+
+            <div class="form-field">
+              <label for="idea-images">Pictures of your idea <span class="optional-label">Optional</span></label>
+              <input id="idea-images" name="idea-images" type="file" accept="image/*" multiple aria-describedby="images-hint">
+              <p class="field-hint" id="images-hint">Only if your idea is already being developed. Select up to 5 images, each 5 MB or less, with a combined size under 7 MB.</p>
+              <div class="image-previews" id="image-previews" aria-live="polite"></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>Funding request</legend>
+            <div class="form-field">
+              <label for="amount">Amount you are requesting (USD) <span aria-hidden="true">*</span></label>
+              <div class="amount-input">
+                <span aria-hidden="true">$</span>
+                <input id="amount" name="amount" type="number" min="1" step="1" inputmode="numeric" required>
+              </div>
+              <p class="field-hint">Enter the amount you believe your idea needs. Any actual award, amount, and currency would be subject to official programme terms.</p>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>Why should this idea receive support?</legend>
+            <div class="form-field">
+              <label for="investment-case">Why do you believe your idea is worth investing in? <span aria-hidden="true">*</span></label>
+              <textarea id="investment-case" name="investment-case" rows="5" required aria-describedby="investment-hint"></textarea>
+              <p class="field-hint" id="investment-hint">Tell us what makes the idea valuable, how you would use the funding, and what results you expect.</p>
+            </div>
+          </fieldset>
+
+          <div class="data-consent">
+            <label><input type="checkbox" name="data-processing-consent" value="yes" required> I understand and accept the terms and conditions<span aria-hidden="true">*</span></label>
+          </div>
+          <button class="button button-primary submit-button" type="submit">Submit application <span aria-hidden="true">→</span></button>
+          <p class="submit-status" id="submit-status" role="status" aria-live="polite" hidden></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="content-width site-footer__inner">
+        <a class="brand brand--footer" href="index.html" aria-label="The Trump Royalties home">
+          <img class="brand-logo" src="images/trump-royalties-logo-white.png" alt="Trump Republican Royalties emblem">
+        </a>
+        <div class="footer-bottom">
+          <span>THE TRUMP ROYALTIES</span>
+          <span>Do not include passwords or bank details.</span>
+          <a href="index.html">Back to overview</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+yy

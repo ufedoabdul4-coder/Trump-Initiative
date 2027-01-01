@@ -1,0 +1,4 @@
+project_id = "trump-royalties-applications"
+
+[functions.submit-application]
+verify_jwt = false
